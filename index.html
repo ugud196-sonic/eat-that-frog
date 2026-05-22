@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>把「青蛙 App」放上 GitHub Pages · 图文步骤</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#13160f; --card:#1d2117; --card2:#252b1c;
+    --ink:#ece8da; --soft:#9a9b86; --frog:#7cb342; --frog-b:#a4d65e;
+    --frog-d:#4a6b1f; --warn:#e8893a; --warn-b:#f4a35a; --line:#33392a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:'Noto Sans SC',sans-serif;line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(ellipse 70% 40% at 85% -5%,rgba(124,179,66,.13),transparent);
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px 80px}
+
+  header{text-align:center;padding:46px 0 30px}
+  .mark{font-size:48px}
+  h1{font-family:'Noto Serif SC',serif;font-weight:900;font-size:28px;margin-top:8px;
+    background:linear-gradient(180deg,var(--frog-b),var(--frog));
+    -webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.4}
+  .lede{color:var(--soft);font-size:14px;margin-top:10px}
+
+  .timebar{display:flex;gap:10px;justify-content:center;margin:20px 0 8px;flex-wrap:wrap}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:6px 14px;font-size:12px;color:var(--soft)}
+  .chip b{color:var(--frog-b)}
+
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:24px;margin:18px 0;position:relative}
+  .step-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .step-num{width:36px;height:36px;flex-shrink:0;border-radius:10px;
+    background:var(--frog-d);color:var(--frog-b);font-family:'Noto Serif SC',serif;
+    font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center}
+  .step-title{font-family:'Noto Serif SC',serif;font-weight:700;font-size:18px}
+  .phase{font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--frog);font-weight:700;margin:30px 0 6px}
+
+  ol.sub,ul.sub{margin:10px 0 4px;padding-left:22px}
+  ol.sub li,ul.sub li{margin-bottom:9px;font-size:14.5px}
+  p{font-size:14.5px;margin:8px 0}
+
+  .ui{background:var(--bg);border:1px solid var(--line);border-radius:11px;
+    margin:14px 0;overflow:hidden}
+  .ui-bar{background:var(--card2);padding:7px 12px;font-size:11px;color:var(--soft);
+    border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px}
+  .ui-dot{width:8px;height:8px;border-radius:50%;background:#444}
+  .ui-body{padding:16px}
+  .ui-cap{font-size:11px;color:var(--soft);text-align:center;padding:6px 12px 10px;
+    font-style:italic}
+
+  /* 模拟按钮 */
+  .gh-btn{display:inline-block;background:#238636;color:#fff;font-size:13px;
+    font-weight:600;padding:7px 14px;border-radius:7px;margin:3px 0}
+  .gh-btn.gray{background:var(--card2);border:1px solid var(--line);color:var(--ink)}
+  .gh-input{background:#0d1117;border:1px solid #30363d;border-radius:6px;
+    padding:8px 10px;font-size:13px;color:var(--ink);margin:4px 0;
+    font-family:monospace}
+  .gh-radio{display:flex;align-items:flex-start;gap:8px;font-size:13px;margin:8px 0}
+  .gh-radio .rb{width:15px;height:15px;border-radius:50%;border:2px solid var(--frog);
+    flex-shrink:0;margin-top:3px;position:relative}
+  .gh-radio .rb.on::after{content:"";position:absolute;inset:2px;border-radius:50%;
+    background:var(--frog)}
+  .gh-check{display:flex;align-items:center;gap:8px;font-size:13px;margin:8px 0}
+  .gh-check .cb{width:15px;height:15px;border-radius:3px;border:2px solid var(--frog);
+    flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    color:var(--frog-b);font-size:11px;font-weight:900}
+  .gh-menu{background:#161b22;border:1px solid #30363d;border-radius:8px;
+    font-size:13px;overflow:hidden}
+  .gh-menu div{padding:8px 12px;border-bottom:1px solid #21262d}
+  .gh-menu div:last-child{border-bottom:none}
+  .gh-menu div.hi{background:var(--frog-d);color:var(--frog-b);font-weight:600}
+  .arrow{color:var(--warn-b);font-weight:900}
+
+  .point{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:13px}
+  .point .tag{background:var(--warn);color:#1a1208;font-size:10px;font-weight:900;
+    padding:2px 7px;border-radius:5px;flex-shrink:0;margin-top:2px}
+  .point.ok .tag{background:var(--frog)}
+
+  .note{background:var(--bg);border-left:3px solid var(--warn);border-radius:0 9px 9px 0;
+    padding:12px 15px;margin:14px 0;font-size:13px;color:var(--soft)}
+  .note b{color:var(--warn-b)}
+  .note.green{border-color:var(--frog)}
+  .note.green b{color:var(--frog-b)}
+
+  code{background:var(--card2);padding:2px 7px;border-radius:5px;font-size:13px;
+    color:var(--frog-b);font-family:monospace}
+  .url-box{background:#0d1117;border:1px dashed var(--frog);border-radius:9px;
+    padding:12px;text-align:center;font-family:monospace;font-size:13px;
+    color:var(--frog-b);margin:12px 0;word-break:break-all}
+
+  .iphone-share{display:inline-flex;align-items:center;justify-content:center;
+    width:34px;height:34px;border:2px solid var(--frog);border-radius:8px;
+    color:var(--frog-b);font-size:16px;vertical-align:middle}
+
+  .done-card{background:linear-gradient(160deg,var(--card2),var(--card));
+    border:1.5px solid var(--frog-d);border-radius:16px;padding:26px;
+    text-align:center;margin:24px 0}
+  .done-card .big{font-size:42px}
+  .done-card h3{font-family:'Noto Serif SC',serif;font-size:20px;margin:8px 0 6px;
+    color:var(--frog-b)}
+
+  .faq{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:16px 18px;margin:10px 0}
+  .faq .q{font-weight:700;font-size:14px;color:var(--warn-b);margin-bottom:5px}
+  .faq .a{font-size:13.5px;color:var(--soft)}
+
+  footer{text-align:center;color:var(--soft);font-size:12px;margin-top:36px;
+    line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="mark">🐸</div>
+    <h1>把「青蛙 App」装上你的 iPhone</h1>
+    <p class="lede">通过 GitHub Pages 免费托管 · 从主屏幕图标打开</p>
+    <div class="timebar">
+      <span class="chip">⏱ 约 <b>10 分钟</b></span>
+      <span class="chip">💰 <b>完全免费</b></span>
+      <span class="chip">💻 <b>不需要 Mac</b></span>
+    </div>
+  </header>
+
+  <div class="note green">
+    <b>开始前先做一件事:</b> 把你下载的 App 文件改名成 <code>index.html</code>。
+    GitHub Pages 会自动把这个名字的文件当作首页,这样你的网址会很干净。
+    改名方法:在文件上长按(手机)或右键(电脑)→ 重命名。
+  </div>
+
+  <div class="phase">第一阶段 · 在 GitHub 上传文件</div>
+
+  <!-- STEP 1 -->
+  <div class="step">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <div class="step-title">注册 / 登录 GitHub</div>
+    </div>
+    <p>打开 <code>github.com</code>。没有账号就点右上角注册一个(免费,需要邮箱)。已有账号直接登录。</p>
+    <div class="note">
+      <b>为什么要账号:</b> 文件要传到你自己的账号下,这一步只能你本人完成——
+      就像把东西放进你自己的柜子,得用你自己的钥匙。
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <div class="step-title">新建一个仓库(Repository)</div>
+    </div>
+    <p>登录后,点页面<b>右上角的 <span class="arrow">+</span> 号</b> → 在下拉菜单里选 <b>New repository</b>。</p>
+    <div class="ui">
+      <div class="ui-bar"><span class="ui-dot"></span><span class="ui-dot"></span><span class="ui-dot"></span>&nbsp; github.com — 右上角下拉菜单</div>
+      <div class="ui-body">
+        <div class="gh-menu">
+          <div class="hi">New repository &nbsp;←&nbsp; 点这个</div>
+          <div>Import repository</div>
+          <div>New gist</div>
+          <div>New organization</div>
+        </div>
+      </div>
+      <div class="ui-cap">点右上角 + 号后会看到这个菜单</div>
+    </div>
+
+    <p>进入新建页面后,这样填:</p>
+    <div class="ui">
+      <div class="ui-bar"><span class="ui-dot"></span><span class="ui-dot"></span><span class="ui-dot"></span>&nbsp; Create a new repository</div>
+      <div class="ui-body">
+        <div style="font-size:12px;color:var(--soft);margin-bottom:3px">Repository name *</div>
+        <div class="gh-input">eat-that-frog</div>
+        <div style="font-size:11px;color:var(--soft);margin:6px 0 14px">
+          ↑ 名字随便取,但建议用英文小写+连字符。这个名字会出现在你的网址里。
+        </div>
+
+        <div class="gh-radio"><span class="rb on"></span>
+          <div><b>Public</b>(公开)<br>
+          <span style="color:var(--soft);font-size:11px">必须选这个 — 免费版 GitHub Pages 只支持公开仓库</span></div>
+        </div>
+        <div class="gh-radio"><span class="rb"></span>
+          <div><b>Private</b>(私有)<span style="color:var(--soft);font-size:11px"> — 别选,免费版用不了 Pages</span></div>
+        </div>
+
+        <div class="gh-check" style="margin-top:14px"><span class="cb">✓</span>
+          <div><b>Add a README file</b> — 勾上(方便后面操作)</div>
+        </div>
+
+        <div style="margin-top:16px"><span class="gh-btn">Create repository</span> ← 最后点这个绿色按钮</div>
+      </div>
+      <div class="ui-cap">新建仓库页面 — 照着填这三处就够了</div>
+    </div>
+
+    <div class="point"><span class="tag">注意</span>
+      <div>「Public 公开」公开的只是 App 的<b>代码文件</b>。你在 App 里记录的青蛙、任务都存在你 iPhone 本地,GitHub 上完全看不到,放心。</div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step">
+    <div class="step-head">
+      <div class="step-num">3</div>
+      <div class="step-title">上传你的 index.html</div>
+    </div>
+    <p>仓库建好后会自动跳进去。找到 <b>Add file</b> 按钮(在文件列表上方偏右),点它 → 选 <b>Upload files</b>。</p>
+    <div class="ui">
+      <div class="ui-bar"><span class="ui-dot"></span><span class="ui-dot"></span><span class="ui-dot"></span>&nbsp; 你的仓库页面</div>
+      <div class="ui-body">
+        <div style="text-align:right">
+          <span class="gh-btn gray">Add file ▾</span>
+        </div>
+        <div class="gh-menu" style="margin-left:auto;width:200px;margin-top:4px">
+          <div>Create new file</div>
+          <div class="hi">Upload files &nbsp;←&nbsp; 点这个</div>
+        </div>
+      </div>
+      <div class="ui-cap">点 Add file → Upload files</div>
+    </div>
+
+    <ol class="sub">
+      <li>把改名好的 <code>index.html</code> 拖进上传区域(手机上点「choose your files」选择文件)。</li>
+      <li>等文件上传完(显示文件名了就是好了)。</li>
+      <li>滑到页面底部,点绿色的 <b>Commit changes</b> 按钮确认。</li>
+    </ol>
+    <div class="note">
+      <b>Commit 是什么:</b> 可以理解成「保存并提交」。点了它,文件才真正进入仓库。
+    </div>
+  </div>
+
+  <div class="phase">第二阶段 · 打开 GitHub Pages 开关</div>
+
+  <!-- STEP 4 -->
+  <div class="step">
+    <div class="step-head">
+      <div class="step-num">4</div>
+      <div class="step-title">在设置里启用 Pages</div>
+    </div>
+    <p>在仓库页面顶部的标签栏里,点最右边的 <b>Settings</b>(齿轮图标 ⚙)。</p>
+    <div class="ui">
+      <div class="ui-bar"><span class="ui-dot"></span><span class="ui-dot"></span><span class="ui-dot"></span>&nbsp; 仓库顶部标签栏</div>
+      <div class="ui-body" style="font-size:12px;color:var(--soft)">
+        Code &nbsp;·&nbsp; Issues &nbsp;·&nbsp; Pull requests &nbsp;·&nbsp; Actions &nbsp;·&nbsp;
+        <span style="color:var(--frog-b);font-weight:700">⚙ Settings ←</span>
+      </div>
+      <div class="ui-cap">点最右边的 Settings</div>
+    </div>
+
+    <p>进入 Settings 后,看<b>左侧菜单</b>,往下找到 <b>Pages</b>,点它。</p>
+
+    <p>然后在 Pages 页面做两个设置:</p>
+    <div class="ui">
+      <div class="ui-bar"><span class="ui-dot"></span><span class="ui-dot"></span><span class="ui-dot"></span>&nbsp; Settings → Pages</div>
+      <div class="ui-body">
+        <div style="font-size:12px;color:var(--soft)">Source(来源)</div>
+        <div class="gh-input" style="display:flex;justify-content:space-between">
+          <span>Deploy from a branch</span><span style="color:var(--soft)">▾</span>
+        </div>
+        <div style="font-size:11px;color:var(--soft);margin:4px 0 14px">
+          ↑ 选「Deploy from a branch」
+        </div>
+
+        <div style="font-size:12px;color:var(--soft)">Branch(分支)</div>
+        <div style="display:flex;gap:8px">
+          <div class="gh-input" style="flex:1;display:flex;justify-content:space-between">
+            <span>main</span><span style="color:var(--soft)">▾</span>
+          </div>
+          <div class="gh-input" style="flex:1;display:flex;justify-content:space-between">
+            <span>/ (root)</span><span style="color:var(--soft)">▾</span>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--soft);margin:4px 0 14px">
+          ↑ 左边选 <code>main</code>,右边保持 <code>/ (root)</code> 不动
+        </div>
+
+        <span class="gh-btn">Save</span> ← 点保存
+      </div>
+      <div class="ui-cap">Source 选 branch,Branch 选 main,然后 Save</div>
+    </div>
+
+    <div class="point"><span class="tag">常见卡点</span>
+      <div>如果 Branch 下拉里是空的、找不到 <code>main</code> — 别急,这是 GitHub 还没反应过来。等 30 秒,刷新页面再看就有了。</div>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step">
+    <div class="step-head">
+      <div class="step-num">5</div>
+      <div class="step-title">拿到你的网址</div>
+    </div>
+    <p>点 Save 后,<b>等 1–2 分钟</b>(GitHub 在后台生成网站)。然后刷新这个 Pages 页面,顶部会出现一条绿色提示,里面就是你的网址:</p>
+    <div class="url-box">
+      🌐 https://<span style="color:var(--warn-b)">你的用户名</span>.github.io/<span style="color:var(--warn-b)">eat-that-frog</span>/
+    </div>
+    <p>把这个网址记下来 / 收藏 — 这就是你 App 的家。</p>
+    <div class="point ok"><span class="tag">提示</span>
+      <div>第一次点开网址如果显示 404 或空白,再等一两分钟刷新。首次生成偶尔会慢一点,是正常的。</div>
+    </div>
+  </div>
+
+  <div class="phase">第三阶段 · 加到 iPhone 主屏幕</div>
+
+  <!-- STEP 6 -->
+  <div class="step">
+    <div class="step-head">
+      <div class="step-num">6</div>
+      <div class="step-title">用 Safari 打开并添加</div>
+    </div>
+    <div class="point"><span class="tag">必读</span>
+      <div>这一步<b>一定要用 Safari 浏览器</b>。用 Chrome、或从微信里打开,都没有「添加到主屏幕」这个选项。</div>
+    </div>
+    <ol class="sub">
+      <li>用 <b>Safari</b> 打开你第 5 步拿到的网址。</li>
+      <li>点屏幕<b>最底部中间的分享按钮</b> — 长这样:
+        <span class="iphone-share">⬆</span> (一个方框,中间一个向上的箭头)。</li>
+      <li>在弹出的菜单里<b>向下滑动</b>,找到 <b>「添加到主屏幕」</b>。</li>
+    </ol>
+    <div class="ui">
+      <div class="ui-bar"><span class="ui-dot"></span><span class="ui-dot"></span><span class="ui-dot"></span>&nbsp; Safari 分享菜单</div>
+      <div class="ui-body">
+        <div class="gh-menu">
+          <div>拷贝</div>
+          <div>添加到阅读列表</div>
+          <div>添加书签</div>
+          <div class="hi">添加到主屏幕 &nbsp;←&nbsp; 点这个</div>
+          <div>打印</div>
+        </div>
+      </div>
+      <div class="ui-cap">分享菜单里向下滑就能找到</div>
+    </div>
+    <ol class="sub" start="4">
+      <li>点「添加到主屏幕」后,会让你确认图标和名字(已经是青蛙图标 🐸 和名字「青蛙」)。</li>
+      <li>点右上角的 <b>「添加」</b>。</li>
+    </ol>
+  </div>
+
+  <div class="done-card">
+    <div class="big">🐸</div>
+    <h3>完成!</h3>
+    <p style="font-size:14px;color:var(--soft)">
+      你的主屏幕上现在有一个青蛙图标。点开它就是全屏运行,没有浏览器地址栏,
+      和真正的 App 几乎一样。每天吃掉你的青蛙吧。
+    </p>
+  </div>
+
+  <div class="phase">日常使用 & 答疑</div>
+
+  <div class="faq">
+    <div class="q">以后想更新到新版本怎么办?</div>
+    <div class="a">回到你的 GitHub 仓库 → Add file → Upload files → 上传新的 <code>index.html</code>(会覆盖旧的)→ Commit changes。等一两分钟,iPhone 上重新打开 App 就是新版。<b>网址不变,你记录的数据也不会丢。</b></div>
+  </div>
+
+  <div class="faq">
+    <div class="q">我的青蛙、任务数据存在哪?安全吗?</div>
+    <div class="a">全部存在你 iPhone 的本地存储里,绑定这个网址。GitHub 上只有 App 的代码,看不到你的任何数据。只要别换仓库名(换了网址就变)、别清 Safari 缓存,数据就一直在。</div>
+  </div>
+
+  <div class="faq">
+    <div class="q">提醒功能在 iPhone 上能用吗?</div>
+    <div class="a">能,但 App 需要开着或在后台。建议在 App 的「提醒设置」里把<b>「浏览器通知」打开</b> — iPhone 的系统通知能帮你带震动效果。注意:网页 App 无法在彻底关闭后弹提醒,这是 iOS 的限制。</div>
+  </div>
+
+  <div class="faq">
+    <div class="q">没网的时候能用吗?</div>
+    <div class="a">能。第一次联网打开后,App 会把自己缓存下来,之后离线也能正常使用。</div>
+  </div>
+
+  <div class="faq">
+    <div class="q">某一步卡住了 / 界面跟说明对不上?</div>
+    <div class="a">GitHub 界面偶尔会小改版,但主要按钮位置基本不变。卡住时,把你当前看到的屏幕描述给我或截图发我,我会告诉你下一步具体该点哪里。</div>
+  </div>
+
+  <footer>
+    🐸 吃掉那只青蛙 · 部署图文指南<br>
+    遇到问题随时回来问 — 把卡住的画面描述出来就行
+  </footer>
+
+</div>
+</body>
+</html>
